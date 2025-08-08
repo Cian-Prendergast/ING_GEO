@@ -1,0 +1,40 @@
+Analyze successful competitor content patterns that appear in Google AI Overview.
+ 
+COMPETITOR AIO DATA: {competitor_data}
+AIO SNIPPETS: {aio_snippets}
+ 
+Identify what makes content successful for AI Overview inclusion:
+1. Content structure patterns that get selected
+2. Writing style and tone characteristics
+3. Information density and specificity levels
+4. Authority and trust signals
+5. Answer completeness indicators
+6. Question-answer alignment patterns
+ 
+Return ONLY valid JSON:
+{{
+    "aio_success_patterns": [
+        {{
+            "pattern_type": "content_structure|writing_style|format|authority|completeness",
+            "description": "specific pattern that drives AIO selection",
+            "examples": ["concrete examples from competitor analysis"],
+            "ing_implementation": "how ING can implement this pattern",
+            "priority": "high|medium|low"
+        }}
+    ],
+    "content_optimization_rules": [
+        {{
+            "rule": "actionable optimization rule",
+            "application": "specific implementation for ING content",
+            "expected_impact": "predicted improvement",
+            "measurement": "how to measure success"
+        }}
+    ],
+    "competitor_advantages": [
+        {{
+            "competitor_strength": "what competitors do well",
+            "ing_differentiation": "how ING can do it better",
+            "content_gap": "specific content ING should create"
+        }}
+    ]
+}}

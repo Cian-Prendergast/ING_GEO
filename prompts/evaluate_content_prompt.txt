@@ -1,0 +1,41 @@
+Evaluate the quality of this optimized content for {optimization_target}.
+ 
+CONTENT_RESULT: {content_result}
+SUB-INTENT: {sub_intent}
+OPTIMIZATION_TARGET: {optimization_target}
+ 
+Evaluate based on GEO methodology criteria:
+1. Sub-intent alignment (how well it addresses specific user need)
+2. ING brand positioning (leverages ING strengths effectively)
+3. SEO optimization quality (structure, keywords, meta optimization)
+4. Competitive differentiation (stands out from competitors)
+5. Content completeness (comprehensive answer coverage)
+6. AIO inclusion probability (likelihood of Google selection)
+7. Authority and trust signals (credibility indicators)
+ 
+Return ONLY valid JSON:
+{{
+    "evaluation_scores": {{
+        "sub_intent_alignment": number (0-100),
+        "ing_positioning": number (0-100),
+        "seo_optimization": number (0-100),
+        "competitive_differentiation": number (0-100),
+        "content_completeness": number (0-100),
+        "aio_inclusion_probability": number (0-100),
+        "authority_signals": number (0-100)
+    }},
+    "improvement_score": number (0-100),
+    "optimization_recommendations": [
+        {{
+            "area": "improvement area",
+            "recommendation": "specific improvement action",
+            "priority": "high|medium|low",
+            "implementation": "how to implement"
+        }}
+    ],
+    "next_iteration_focus": "what to improve in next iteration",
+    "content_readiness": {{
+        "ready_for_publication": boolean,
+        "remaining_improvements": ["areas still needing work"]
+    }}
+}}

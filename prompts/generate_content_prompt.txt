@@ -1,0 +1,48 @@
+{action.upper()} optimized content for this ING banking sub-intent.
+ 
+SUB-INTENT: {sub_intent}
+GAP_ANALYSIS: {gap_analysis}
+OPTIMIZATION_TARGET: {optimization_target}
+ITERATION: {iteration}
+ACTION: {action}
+ 
+Create content optimized for {optimization_target} that:
+1. Directly addresses the user's sub-intent with precision
+2. Leverages ING's digital banking expertise and European market position
+3. Follows AI Overview-friendly structure patterns from competitor analysis
+4. Provides comprehensive, authoritative answers with trust signals
+5. Uses proper content format for {optimization_target} success
+ 
+For {action} action, focus on:
+- Improving answer completeness and specificity
+- Adding ING's unique value proposition
+- Structuring for snippet extraction
+- Including relevant authority signals
+ 
+Return ONLY valid JSON:
+{{
+    "optimized_content": {{
+        "title": "SEO-optimized title",
+        "meta_description": "compelling meta description under 160 chars",
+        "content_body": "full optimized content text (500-800 words)",
+        "structured_data": {{
+            "faq_questions": ["relevant FAQ questions"],
+            "key_points": ["main points in list format"],
+            "call_to_action": "ING-specific CTA",
+            "snippet_optimization": "key snippet for AIO extraction"
+        }},
+        "content_improvements": ["specific improvements made in this iteration"]
+    }},
+    "optimization_metrics": {{
+        "target_probability": number (0-100),
+        "content_quality_score": number (0-100),
+        "ing_differentiation_score": number (0-100),
+        "iteration_improvement": number (0-100),
+        "aio_readiness_score": number (0-100)
+    }},
+    "agent_analysis": {{
+        "action_taken": "{action}",
+        "iteration_focus": "what this iteration focused on",
+        "next_iteration_recommendation": "what to improve next"
+    }}
+}}

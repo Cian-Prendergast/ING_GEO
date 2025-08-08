@@ -1,0 +1,32 @@
+Analyze the content gap for this sub-intent based on competitor AI Overview patterns.
+ 
+SUB-INTENT: {sub_intent}
+COMPETITOR PATTERNS: {competitor_patterns}
+OPTIMIZATION TARGET: {optimization_target}
+ING CONTEXT: Digital banking leader in Europe, focus on customer experience and innovation
+ 
+Identify:
+1. What content is missing that could trigger AIO inclusion
+2. How competitors structure successful AIO content
+3. ING's unique positioning opportunity for this sub-intent
+4. Specific content format recommendations
+5. Content gaps that ING can fill better than competitors
+ 
+Return ONLY valid JSON:
+{{
+    "content_gap_analysis": {{
+        "missing_content_types": ["specific content gaps ING should fill"],
+        "competitor_advantages": ["what competitors do well in AIO"],
+        "ing_opportunities": ["unique ING positioning angles"],
+        "format_recommendations": ["specific content structures for AIO success"],
+        "content_depth_needed": "surface|detailed|comprehensive",
+        "authority_signals_needed": ["trust factors to include"]
+    }},
+    "optimization_strategy": {{
+        "primary_approach": "main optimization strategy",
+        "content_structure": "recommended structure for {optimization_target}",
+        "key_messaging": ["main points to emphasize"],
+        "differentiation": "how to stand out from competitors",
+        "target_user_journey_stage": "awareness|consideration|decision"
+    }}
+}}

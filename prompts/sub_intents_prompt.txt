@@ -1,0 +1,48 @@
+Analyze these banking keywords to extract specific sub-intents and predict content optimization success.
+ 
+KEYWORDS: {keywords}
+PEOPLE ALSO ASK QUESTIONS: {all_paa_questions}
+AI OVERVIEW CONTENT: {ai_overview_content}
+TOP ORGANIC TITLES: {organic_titles}
+ 
+For each keyword, identify detailed sub-intents that represent specific user motivations.
+Consider ING Bank's strengths: digital banking leadership, European expertise, customer trust.
+ 
+Return ONLY valid JSON:
+{{
+    "sub_intents": [
+        {{
+            "keyword": "primary keyword",
+            "intents": [
+                {{
+                    "sub_intent": "specific user need/question",
+                    "intent_type": "informational|navigational|transactional|commercial",
+                    "user_motivation": "detailed user psychology behind search",
+                    "search_context": "when/why users search this",
+                    "aio_probability": number (0-100),
+                    "organic_probability": number (0-100),
+                    "paa_probability": number (0-100),
+                    "content_gap_score": number (0-100),
+                    "competition_level": "low|medium|high",
+                    "ing_positioning_opportunity": "specific ING advantage",
+                    "content_format_recommendation": "best content structure",
+                    "estimated_search_volume": "high|medium|low"
+                }}
+            ]
+        }}
+    ],
+    "intent_clusters": [
+        {{
+            "cluster_name": "thematic intent category",
+            "sub_intents": ["related sub-intents"],
+            "optimization_priority": "high|medium|low",
+            "ing_competitive_advantage": "why ING can win here",
+            "content_strategy": "unified approach for cluster"
+        }}
+    ],
+    "optimization_recommendations": {{
+        "highest_probability_streams": ["top 3 optimization targets"],
+        "quick_wins": ["easy content optimization opportunities"],
+        "strategic_priorities": ["long-term content investments"]
+    }}
+}}
