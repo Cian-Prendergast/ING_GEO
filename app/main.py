@@ -73,16 +73,43 @@ app, rt = fast_app(
         Script(src="https://cdnjs.cloudflare.com/ajax/libs/d3-sankey/0.12.3/d3-sankey.min.js"),
         *Theme.orange.headers(),
         Style(f"""
+            body {{
+                background-color: white !important;
+                color: #000066 !important;
+            }}
             .ing-brand-header {{
                 background: linear-gradient(135deg, {ING_ORANGE} 0%, #e55a00 100%);
             }}
             .ing-card {{
                 border: 1px solid rgba(255, 98, 0, 0.1);
+                background-color: white;
+                color: #000066;
                 transition: all 0.2s ease;
             }}
             .ing-card:hover {{
                 border-color: rgba(255, 98, 0, 0.3);
                 transform: translateY(-1px);
+            }}
+            .btn {{
+                background-color: {ING_ORANGE};
+                color: white;
+                border: 1px solid {ING_ORANGE};
+            }}
+            .btn:hover {{
+                background-color: #e55a00;
+                color: white;
+            }}
+            .checkbox {{
+                color: #000066;
+            }}
+            .label {{
+                color: #000066 !important;
+            }}
+            .text-gray-500 {{
+                color: #000066 !important;
+            }}
+            .text-gray-600 {{
+                color: #000066 !important;
             }}
             .sankey-container {{
                 background: white;
@@ -101,7 +128,8 @@ app, rt = fast_app(
             }}
             .sub-intent-card {{
                 border-left: 4px solid {ING_ORANGE};
-                background: #fff8f0;
+                background: white;
+                color: #000066;
                 transition: all 0.2s ease;
             }}
             .sub-intent-card:hover {{
@@ -117,7 +145,8 @@ app, rt = fast_app(
             }}
             .agent-active {{
                 border-color: {ING_ORANGE};
-                background: #fff8f0;
+                background: white;
+                color: #000066;
                 box-shadow: 0 4px 12px rgba(255, 98, 0, 0.2);
             }}
             .agent-processing {{
@@ -134,7 +163,8 @@ app, rt = fast_app(
                 border: 1px solid #e5e7eb;
                 border-radius: 6px;
                 padding: 12px;
-                background: #f9fafb;
+                background: white;
+                color: #000066;
             }}
             .export-content {{
                 background: #f0fdf4;
@@ -146,7 +176,7 @@ app, rt = fast_app(
             .alert-success {{
                 background-color: #d1fae5;
                 border: 1px solid #10b981;
-                color: #065f46;
+                color: #000066;
                 padding: 12px;
                 border-radius: 8px;
                 margin: 8px 0;
@@ -154,7 +184,7 @@ app, rt = fast_app(
             .alert-error {{
                 background-color: #fee2e2;
                 border: 1px solid #ef4444;
-                color: #991b1b;
+                color: #000066;
                 padding: 12px;
                 border-radius: 8px;
                 margin: 8px 0;
@@ -162,7 +192,7 @@ app, rt = fast_app(
             .alert-warning {{
                 background-color: #fef3c7;
                 border: 1px solid #f59e0b;
-                color: #92400e;
+                color: #000066;
                 padding: 12px;
                 border-radius: 8px;
                 margin: 8px 0;
@@ -183,7 +213,7 @@ app, rt = fast_app(
                     container.append('div')
                         .style('text-align', 'center')
                         .style('padding', '100px')
-                        .style('color', '#666')
+                        .style('color', 'rgba(128, 128, 128, 0.7)')
                         .html(`
                             <div style="font-size: 48px; margin-bottom: 20px;">📊</div>
                             <h3>Ready for Sub-Intent Analysis</h3>
@@ -218,7 +248,7 @@ app, rt = fast_app(
                 });
 
                 const colorMap = {
-                    'Keywords': '#FF6200',
+                    'Keywords': '{ING_ORANGE}',
                     'Sub-Intents': '#FFA366',
                     'Content Analysis': '#66B2FF',
                     'AI Overview': '#4CAF50',
@@ -237,11 +267,11 @@ app, rt = fast_app(
                     
                     gradient.append('stop')
                         .attr('offset', '0%')
-                        .attr('stop-color', colorMap[d.source.id] || '#666');
+                        .attr('stop-color', colorMap[d.source.id] || 'rgba(128, 128, 128, 0.7)');
                     
                     gradient.append('stop')
                         .attr('offset', '100%')
-                        .attr('stop-color', colorMap[d.target.id] || '#666');
+                        .attr('stop-color', colorMap[d.target.id] || 'rgba(128, 128, 128, 0.7)');
                 });
 
                 // Draw clickable links with enhanced interactions
@@ -302,7 +332,7 @@ app, rt = fast_app(
                     .attr('y', d => d.y0)
                     .attr('height', d => d.y1 - d.y0)
                     .attr('width', d => d.x1 - d.x0)
-                    .attr('fill', d => colorMap[d.id] || '#666')
+                    .attr('fill', d => colorMap[d.id] || 'rgba(128, 128, 128, 0.7)')
                     .attr('stroke', '#fff')
                     .attr('stroke-width', 2)
                     .attr('rx', 4);
@@ -315,7 +345,7 @@ app, rt = fast_app(
                     .attr('text-anchor', d => d.x0 < width / 2 ? 'start' : 'end')
                     .attr('font-weight', 'bold')
                     .attr('font-size', '14px')
-                    .attr('fill', '#333')
+                    .attr('fill', 'rgba(128, 128, 128, 0.8)')
                     .text(d => d.id);
 
                 // Stream selection and tooltip functions
@@ -392,7 +422,7 @@ app, rt = fast_app(
                         <div class="text-center py-12">
                             <div class="loading loading-spinner loading-lg text-primary mb-4"></div>
                             <h4 class="text-lg font-bold mb-2">Launching ${linkData.target.id} Agents</h4>
-                            <p class="text-gray-600">Starting ${probability}% probability optimization...</p>
+                            <p style="color: rgba(128, 128, 128, 0.8);">Starting ${probability}% probability optimization...</p>
                         </div>
                     `;
                 }
@@ -871,7 +901,7 @@ def INGHeader():
         Container(
             DivFullySpaced(
                 DivLAligned(
-                    Div("🏛️", cls="text-4xl mr-4"),
+                    Img(src="/static/logo.png", alt="ING Logo", cls="w-16 h-16 mr-4"),
                     Div(
                         H1("ING SEO Intelligence", cls="text-xl font-bold text-white"),
                         P("Multi-Agent Content Optimization Pipeline", cls="text-sm text-white opacity-90")
@@ -909,13 +939,14 @@ def MetricsOverview():
                 CardBody(
                     DivFullySpaced(
                         Div(
-                            H3(metric["value"], cls="text-xl font-bold text-gray-900", id=metric["id"] + "-value"),
-                            P(metric["title"], cls="text-sm text-gray-500")
+                            H3(metric["value"], cls="text-xl font-bold", id=metric["id"] + "-value", style="color: #000066;"),
+                            P(metric["title"], cls="text-sm", style="color: #000066; opacity: 0.8;")
                         ),
-                        Div(metric["icon"], cls="text-3xl opacity-60")
+                        Div(metric["icon"], cls="text-3xl opacity-60", style="color: #000066;")
                     )
                 ),
-                cls="metric-card"
+                cls="metric-card",
+                style="background-color: rgba(128, 128, 128, 0.1); border-color: rgba(128, 128, 128, 0.2);"
             )
             for metric in metrics
         ],
@@ -932,8 +963,8 @@ def KeywordSelector():
             DivLAligned(
                 Div("🎯", cls="text-2xl mr-3"),
                 Div(
-                    H3("Banking Keywords", cls="text-lg font-bold"),
-                    P("Select keywords for sub-intent analysis", cls="text-sm text-gray-500")
+                    H3("Banking Keywords", cls="text-lg font-bold", style="color: #000066;"),
+                    P("Select keywords for sub-intent analysis", cls="text-sm", style="color: #000066;")
                 )
             )
         ),
@@ -941,7 +972,7 @@ def KeywordSelector():
             Div(
                 # Hardcoded keyword for now
                 P(Strong("Keyword to analyze:")),
-                P("best insurance tips and tricks", cls="text-sm mb-4"),
+                P("best insurance tips and tricks", cls="text-sm mb-4", style="color: #000066;"),
                 
                 # Commenting out original selection code
                 # Label("ING Banking Keywords:", cls="text-sm font-bold mb-2"),
@@ -954,7 +985,8 @@ def KeywordSelector():
                 # ),
                 Button(
                     "🔍 Analyze Keywords",
-                    cls="ing-btn-primary btn btn-block mt-4",
+                    cls="btn btn-block mt-4",
+                    style=f"background-color: {ING_ORANGE}; color: white; border-color: {ING_ORANGE};",
                     hx_post="/api/analyze-keywords",
                     hx_include="#keyword-select",
                     hx_target="#keyword-results",
@@ -977,8 +1009,8 @@ def NewsSelector():
             DivLAligned(
                 Div("📰", cls="text-2xl mr-3"),
                 Div(
-                    H3("Financial News Sources", cls="text-lg font-bold"),
-                    P("Select feeds for content context", cls="text-sm text-gray-500")
+                    H3("Financial News Sources", cls="text-lg font-bold", style="color: #000066;"),
+                    P("Select feeds for content context", cls="text-sm", style="color: #000066;")
                 )
             )
         ),
@@ -988,13 +1020,15 @@ def NewsSelector():
                     Label(
                         Input(type="checkbox", value=feed_key, name="rss-feeds", cls="checkbox mr-2"),
                         feed_key.replace("_", " ").title(),
-                        cls="cursor-pointer label justify-start"
+                        cls="cursor-pointer label justify-start",
+                        style="color: #000066 !important;"
                     )
                     for feed_key in RSS_FEEDS.keys()
                 ],
                 Button(
                     "📊 Load News Context",
-                    cls="btn btn-secondary btn-block mt-4",
+                    cls="btn btn-block mt-4",
+                    style=f"background-color: {ING_ORANGE}; color: white; border-color: {ING_ORANGE};",
                     hx_post="/api/load-news",
                     hx_include="[name='rss-feeds']:checked",
                     hx_target="#news-results",
@@ -1015,7 +1049,7 @@ def SubIntentAnalysisPanel():
     return Card(
         CardHeader(
             DivFullySpaced(
-                H3("Sub-Intent Analysis", cls="text-lg font-bold"),
+                H3("Sub-Intent Analysis", cls="text-lg font-bold", style="color: #000066;"),
                 Span("AI-Powered", cls="badge badge-success")
             )
         ),
@@ -1026,7 +1060,7 @@ def SubIntentAnalysisPanel():
                 children=[
                     DivCentered(
                         Div("🧠", cls="text-4xl opacity-30 mb-2"),
-                        P("Complete keyword analysis to extract sub-intents", cls="text-gray-500")
+                        P("Complete keyword analysis to extract sub-intents", cls="text-gray-500", style="color: #000066;")
                     )
                 ]
             )
@@ -1042,13 +1076,14 @@ def EnhancedSankeyWorkflow():
                 DivLAligned(
                     Div("🔄", cls="text-2xl mr-3"),
                     Div(
-                        H3("Interactive SEO Pipeline", cls="text-lg font-bold"),
-                        P("Click thick streams to activate optimization agents", cls="text-sm text-gray-500")
+                        H3("Interactive SEO Pipeline", cls="text-lg font-bold", style="color: #000066;"),
+                        P("Click thick streams to activate optimization agents", cls="text-sm", style="color: #000066;")
                     )
                 ),
                 Button(
                     "🚀 Process Enhanced Workflow",
-                    cls="btn btn-accent btn-lg font-bold",
+                    cls="btn btn-lg font-bold",
+                    style=f"background-color: {ING_ORANGE}; color: white; border-color: {ING_ORANGE};",
                     id="enhanced-workflow-btn",
                     hx_post="/api/process-enhanced-workflow",
                     hx_target="#workflow-results",
@@ -1062,10 +1097,10 @@ def EnhancedSankeyWorkflow():
                 Div(id="workflow-loading"),
                 Div(id="sankey-diagram", cls="sankey-container"),
                 Div(
-                    H5("💡 Instructions", cls="font-bold text-sm mb-2"),
-                    P("1. Thick streams = High optimization probability", cls="text-xs text-gray-600"),
-                    P("2. Click streams to launch content agents", cls="text-xs text-gray-600"),
-                    P("3. Each click triggers 3 iterations of content optimization", cls="text-xs text-gray-600"),
+                    H5("💡 Instructions", cls="font-bold text-sm mb-2", style="color: #000066;"),
+                    P("1. Thick streams = High optimization probability", cls="text-xs", style="color: #000066;"),
+                    P("2. Click streams to launch content agents", cls="text-xs", style="color: #000066;"),
+                    P("3. Each click triggers 3 iterations of content optimization", cls="text-xs", style="color: #000066;"),
                     cls="mt-4 p-3 bg-blue-50 rounded text-center"
                 ),
                 cls="mb-4"
@@ -1082,9 +1117,9 @@ def AgentWorkspace():
     return Card(
         CardHeader(
             DivFullySpaced(
-                H3("Content Optimization Agents", cls="text-lg font-bold"),
+                H3("Content Optimization Agents", cls="text-lg font-bold", style="color: #000066;"),
                 Div(
-                    Span("Ready for stream selection", cls="text-sm text-gray-500", id="agent-status"),
+                    Span("Ready for stream selection", cls="text-sm", style="color: #000066;", id="agent-status"),
                     Span("Standby", cls="badge badge-ghost badge-sm ml-2", id="agent-badge")
                 )
             )
@@ -1096,10 +1131,10 @@ def AgentWorkspace():
                 children=[
                     DivCentered(
                         Div("🤖", cls="text-6xl opacity-30 mb-4"),
-                        H4("Multi-Agent System Ready", cls="text-lg text-gray-600"),
-                        P("Click Sankey diagram streams to activate specialized content agents", cls="text-gray-500"),
+                        H4("Multi-Agent System Ready", cls="text-lg", style="color: #000066;"),
+                        P("Click Sankey diagram streams to activate specialized content agents", cls="text-gray-500", style="color: #000066;"),
                         Div(
-                            H5("Available Agents:", cls="font-bold text-sm mt-4 mb-2"),
+                            H5("Available Agents:", cls="font-bold text-sm mt-4 mb-2", style="color: #000066;"),
                             Div(
                                 Span("🎯 AIO Agent", cls="badge badge-success badge-sm mr-2"),
                                 Span("📈 Organic Agent", cls="badge badge-info badge-sm mr-2"),
@@ -1285,7 +1320,8 @@ async def analyze_keywords(request):
                         Span("Knowledge Graph" if result['knowledge_graph'] else "",
                              cls="badge badge-accent badge-sm" if result['knowledge_graph'] else "hidden")
                     ),
-                    cls="p-3 bg-base-100 rounded mb-2"
+                    cls="p-3 rounded mb-2",
+                    style="background-color: rgba(128, 128, 128, 0.05); border: 1px solid rgba(128, 128, 128, 0.1);"
                 )
                 for result in serp_results
             ],
@@ -1323,7 +1359,7 @@ async def load_news(request):
                     *[
                         Div(
                             H6(article["title"], cls="text-sm font-medium mb-1"),
-                            P(article["summary"][:150] + "...", cls="text-xs text-gray-500 mb-2"),
+                            P(article["summary"][:150] + "...", cls="text-xs mb-2", style="color: rgba(128, 128, 128, 0.8);"),
                             DivFullySpaced(
                                 A("Read Full", href=article["link"], target="_blank",
                                   cls="text-xs text-blue-600 hover:underline"),
@@ -1340,7 +1376,8 @@ async def load_news(request):
                                     hx_swap="beforeend"
                                 )
                             ),
-                            cls="p-2 bg-base-50 rounded mb-2 hover:bg-base-100 transition-colors"
+                            cls="p-2 rounded mb-2 transition-colors",
+                            style="background-color: rgba(128, 128, 128, 0.05); border: 1px solid rgba(128, 128, 128, 0.1);"
                         )
                         for article in feed_info["entries"][:4]
                     ],
@@ -1479,8 +1516,8 @@ async def extract_sub_intents_route():
                             DivFullySpaced(
                                 Div(
                                     H5(intent["sub_intent"], cls="font-semibold text-sm"),
-                                    P(intent["user_motivation"], cls="text-xs text-gray-600 mb-1"),
-                                    P(f"Context: {intent['search_context']}", cls="text-xs text-gray-500")
+                                    P(intent["user_motivation"], cls="text-xs mb-1", style="color: rgba(128, 128, 128, 0.8);"),
+                                    P(f"Context: {intent['search_context']}", cls="text-xs", style="color: rgba(128, 128, 128, 0.7);")
                                 ),
                                 Div(
                                     Div(
@@ -1492,7 +1529,7 @@ async def extract_sub_intents_route():
                                              cls=f"badge badge-sm " + get_probability_class(intent['paa_probability']))
                                     ),
                                     P(f"{intent['intent_type']} | {intent['competition_level']} competition",
-                                      cls="text-xs font-medium text-gray-500 mt-1"),
+                                      cls="text-xs font-medium mt-1", style="color: rgba(128, 128, 128, 0.7);"),
                                     P(f"Gap Score: {intent['content_gap_score']}%",
                                       cls="text-xs text-orange-600 font-medium")
                                 )
@@ -1511,7 +1548,7 @@ async def extract_sub_intents_route():
             clusters_html.append(
                 Div(
                     H5(f"📋 {cluster['cluster_name']}", cls="font-bold text-sm mb-2"),
-                    P(cluster["content_strategy"], cls="text-xs text-gray-600 mb-2"),
+                    P(cluster["content_strategy"], cls="text-xs mb-2", style="color: rgba(128, 128, 128, 0.8);"),
                     Div(
                         *[Span(intent, cls="badge badge-outline badge-xs mr-1")
                           for intent in cluster["sub_intents"][:4]],
@@ -1628,17 +1665,17 @@ async def process_enhanced_workflow():
                         Div(
                             H6("🎯 AI Overview Stream", cls="font-bold text-green-600"),
                             P("Click thick green streams to launch AIO optimization agents", cls="text-xs"),
-                            P("Best for: Informational content, direct answers", cls="text-xs text-gray-500")
+                            P("Best for: Informational content, direct answers", cls="text-xs", style="color: rgba(128, 128, 128, 0.7);")
                         ),
                         Div(
                             H6("📈 Organic Ranking Stream", cls="font-bold text-blue-600"),
                             P("Click thick blue streams for SEO ranking optimization", cls="text-xs"),
-                            P("Best for: Commercial content, detailed guides", cls="text-xs text-gray-500")
+                            P("Best for: Commercial content, detailed guides", cls="text-xs", style="color: rgba(128, 128, 128, 0.7);")
                         ),
                         Div(
                             H6("❓ People Also Ask Stream", cls="font-bold text-purple-600"),
                             P("Click thick purple streams for Q&A optimization", cls="text-xs"),
-                            P("Best for: FAQ content, specific questions", cls="text-xs text-gray-500")
+                            P("Best for: FAQ content, specific questions", cls="text-xs", style="color: rgba(128, 128, 128, 0.7);")
                         ),
                         cols_lg=3,
                         gap=3
