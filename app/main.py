@@ -695,7 +695,7 @@ class ContentOptimizationAgent:
         prompt_template = load_prompt("generate_content_prompt.txt")
 
         prompt = prompt_template.format(
-            action=action,
+            action=action.upper(),  # <-- ADD .upper() HERE instead of in template
             sub_intent=json.dumps(sub_intent),
             gap_analysis=json.dumps(gap_analysis),
             optimization_target=self.optimization_target,
